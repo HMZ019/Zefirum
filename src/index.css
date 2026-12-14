@@ -17,3 +17,15 @@ main {
   font-size: 4rem;
   margin: 0;
 }
+
+.dias {
+  list-style: none;
+  padding: 0;
+}
+
+.dias li {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr 1.5fr;
+  padding: 8px 0;
+  border-bottom: 1px solid #8884;
+}

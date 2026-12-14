@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import ClimaAtual from './components/ClimaAtual'
 import Grafico24h from './components/Grafico24h'
+import Previsao7Dias from './components/Previsao7Dias'
 import { buscarClima } from './services/weather'
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
         <>
           <ClimaAtual atual={clima.current} />
           <Grafico24h horas={clima.hourly} />
+          <Previsao7Dias dias={clima.daily} />
         </>
       )}
     </main>
