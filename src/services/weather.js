@@ -1,0 +1,22 @@
+const URL_BASE = 'https://api.open-meteo.com/v1/forecast'
+
+const MANAUS = { latitude: -3.119, longitude: -60.0217 }
+
+export async function buscarClima({ latitude, longitude } = MANAUS) {
+  const parametros = new URLSearchParams({
+    latitude,
+    longitude,
+    current: 'temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,precipitation_probability,weather_code',
+    hourly: 'temperature_2m,precipitation_probability',
+    daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
+    timezone: 'auto',
+    forecast_days: 7,
+    forecast_hours: 24,
+  })
+
+  const resposta = await fetch(`${URL_BASE}?${parametros}`)
+  if (!resposta.ok) {
+    throw new Error(`Erro na API: ${resposta.status}`)
+  }
+  return resposta.json()
+}
