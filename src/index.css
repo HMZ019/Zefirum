@@ -11,6 +11,7 @@
   /* as águas têm a mesma cor nos dois modos */
   --negro: #2a1b12;
   --solimoes: #cda56c;
+  --painel: light-dark(#ffffff, #192b24);
 }
 
 * {
@@ -67,7 +68,7 @@ header {
 
 header p,
 footer,
-dt {
+.leitura {
   color: var(--suave);
   font-size: 0.875rem;
 }
@@ -178,17 +179,7 @@ button {
   }
 }
 
-.detalhes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 16px;
-}
 
-.detalhes dd {
-  font-size: 1.5rem;
-  font-weight: 600;
-}
 
 .dias {
   list-style: none;
@@ -233,4 +224,126 @@ button {
 .recharts-default-tooltip {
   background: var(--fundo) !important;
   border-color: var(--linha) !important;
+}
+
+/* o botão de tema força claro ou escuro; light-dark() acompanha */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+header {
+  align-items: center;
+}
+
+.botao-tema {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  background: transparent;
+  color: var(--texto);
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+}
+
+.botao-tema svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* uma única placa dividida por linhas, em vez de vários cartões soltos */
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--linha);
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+@media (min-width: 600px) {
+  .indicadores {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.indicador {
+  background: var(--painel);
+  padding: 16px;
+}
+
+.indicador dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.indicador dt svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.indicador dd {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.indicador strong {
+  font-size: 2rem;
+  font-stretch: 112%;
+  line-height: 1;
+}
+
+.indicador .trilho {
+  display: block;
+}
+
+.indicador .seta {
+  justify-self: start;
+  width: 22px;
+  height: 22px;
+  color: var(--chuva);
+  fill: currentColor;
+}
+
+.leitura {
+  color: var(--suave);
+  font-size: 0.875rem;
+}
+
+.painel {
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+  padding: 16px 8px 8px;
+}
+
+.painel h3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 8px 8px 0;
+  font-size: 1rem;
+}
+
+.painel h3 span {
+  color: var(--suave);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.titulo-calor {
+  color: var(--calor);
+}
+
+.titulo-chuva {
+  color: var(--chuva);
 }

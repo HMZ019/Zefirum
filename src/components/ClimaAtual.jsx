@@ -27,20 +27,6 @@ function ClimaAtual({ atual }) {
         </div>
       </div>
 
-      <dl className="detalhes">
-        <div>
-          <dt>Chance de chuva</dt>
-          <dd>{atual.precipitation_probability}%</dd>
-        </div>
-        <div>
-          <dt>Umidade</dt>
-          <dd>{atual.relative_humidity_2m}%</dd>
-        </div>
-        <div>
-          <dt>Vento</dt>
-          <dd>{Math.round(atual.wind_speed_10m)} km/h</dd>
-        </div>
-      </dl>
     </section>
   )
 }

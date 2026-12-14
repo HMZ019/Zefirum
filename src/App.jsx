@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
+import BotaoTema from './components/BotaoTema'
 import ClimaAtual from './components/ClimaAtual'
 import Grafico24h from './components/Grafico24h'
+import Indicadores from './components/Indicadores'
 import Previsao7Dias from './components/Previsao7Dias'
-import { buscarClima } from './services/weather'
+import { buscarClima, buscarQualidadeDoAr } from './services/weather'
 
 function App() {
   const [clima, setClima] = useState(null)
+  const [ar, setAr] = useState(null)
   const [erro, setErro] = useState(false)
   const [tentativa, setTentativa] = useState(0)
 
@@ -13,6 +16,10 @@ function App() {
     buscarClima()
       .then(setClima)
       .catch(() => setErro(true))
+    // se só a qualidade do ar falhar, o resto do painel continua funcionando
+    buscarQualidadeDoAr()
+      .then((dados) => setAr(dados.current))
+      .catch(() => setAr(null))
   }, [tentativa])
 
   function tentarNovamente() {
@@ -23,8 +30,11 @@ function App() {
   return (
     <main>
       <header>
-        <h1>Clima em Manaus</h1>
-        {clima && <p>Atualizado às {clima.current.time.slice(11, 16)}</p>}
+        <div>
+          <h1>Clima em Manaus</h1>
+          {clima && <p>Atualizado às {clima.current.time.slice(11, 16)}</p>}
+        </div>
+        <BotaoTema />
       </header>
 
       {erro && (
@@ -37,6 +47,7 @@ function App() {
       {clima && (
         <>
           <ClimaAtual atual={clima.current} />
+          <Indicadores atual={clima.current} dias={clima.daily} ar={ar} />
           <Grafico24h horas={clima.hourly} />
           <Previsao7Dias dias={clima.daily} />
         </>

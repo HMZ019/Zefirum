@@ -10,7 +10,8 @@ Painel com o clima de Manaus: condição atual, gráfico das próximas 24 horas 
 - Gráfico de temperatura e chance de chuva nas próximas 24 horas
 - Máxima, mínima e chance de chuva dos próximos 7 dias
 - Telas de carregamento e de erro, com botão para tentar novamente
-- Layout responsivo, com modo claro e escuro conforme o sistema
+- Índice UV, qualidade do ar, direção do vento e horários do sol
+- Layout responsivo, com botão de modo claro e escuro
 
 ## Tecnologias
 
