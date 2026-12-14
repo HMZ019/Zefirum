@@ -12,3 +12,8 @@ main {
   margin: 0 auto;
   padding: 24px 16px;
 }
+
+.temperatura {
+  font-size: 4rem;
+  margin: 0;
+}
