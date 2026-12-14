@@ -22,7 +22,10 @@ function App() {
 
   return (
     <main>
-      <h1>Clima em Manaus</h1>
+      <header>
+        <h1>Clima em Manaus</h1>
+        {clima && <p>Atualizado às {clima.current.time.slice(11, 16)}</p>}
+      </header>
 
       {erro && (
         <div role="alert">
@@ -38,6 +41,10 @@ function App() {
           <Previsao7Dias dias={clima.daily} />
         </>
       )}
+
+      <footer>
+        Dados da <a href="https://open-meteo.com/">Open-Meteo</a>
+      </footer>
     </main>
   )
 }

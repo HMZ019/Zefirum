@@ -27,8 +27,8 @@ function Grafico24h({ horas }) {
           <YAxis yAxisId="chuva" orientation="right" unit="%" width={45} domain={[0, 100]} />
           <Tooltip />
           <Legend />
-          <Bar yAxisId="chuva" dataKey="chuva" name="Chance de chuva (%)" fill="#60a5fa" />
-          <Line yAxisId="temp" dataKey="temperatura" name="Temperatura (°C)" stroke="#f97316" strokeWidth={3} dot={false} />
+          <Bar yAxisId="chuva" dataKey="chuva" name="Chance de chuva (%)" fill="var(--chuva)" />
+          <Line yAxisId="temp" dataKey="temperatura" name="Temperatura (°C)" stroke="var(--calor)" strokeWidth={3} dot={false} />
         </ComposedChart>
       </ResponsiveContainer>
     </section>

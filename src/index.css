@@ -1,10 +1,16 @@
 :root {
-  font-family: system-ui, sans-serif;
+  font-family: 'Archivo Variable', system-ui, sans-serif;
   /* segue o tema do sistema; light-dark() escolhe a cor de cada modo */
   color-scheme: light dark;
-  --fundo: light-dark(#eef4fb, #0f172a);
-  --cartao: light-dark(#ffffff, #1e293b);
-  --texto: light-dark(#0f172a, #e2e8f0);
+  --fundo: light-dark(#f2f5f3, #12201b);
+  --texto: light-dark(#17221d, #e6ede8);
+  --suave: light-dark(#52645b, #9db1a6);
+  --linha: light-dark(#d3ddd7, #2b3d35);
+  --chuva: light-dark(#2b7a8a, #5fb6c6);
+  --calor: light-dark(#8c571c, #dfb06f);
+  /* as águas têm a mesma cor nos dois modos */
+  --negro: #2a1b12;
+  --solimoes: #cda56c;
 }
 
 * {
@@ -15,57 +21,216 @@ body {
   margin: 0;
   background: var(--fundo);
   color: var(--texto);
+  font-variant-numeric: tabular-nums;
 }
 
 main {
-  max-width: 800px;
+  max-width: 760px;
   margin: 0 auto;
   padding: 24px 16px;
 }
 
-h1,
-h2 {
-  margin-top: 0;
-}
-
-section {
-  background: var(--cartao);
-  border-radius: 16px;
-  padding: 20px;
-  margin-bottom: 16px;
-}
-
-.temperatura {
-  font-size: 4rem;
+p,
+dl,
+dd {
   margin: 0;
 }
 
-.detalhes {
-  list-style: none;
-  padding: 0;
-  margin-bottom: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+h1,
+h2 {
+  margin: 0;
+  font-stretch: 118%;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+
+section {
+  margin-bottom: 48px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+}
+
+header p,
+footer,
+dt {
+  color: var(--suave);
+  font-size: 0.875rem;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  margin-top: 8px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--texto);
+  color: var(--fundo);
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--chuva);
+  outline-offset: 2px;
+}
+
+.encontro {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--negro);
+  color: #f6ead8;
+}
+
+.negro {
+  padding: 24px 24px 8px;
+}
+
+.solimoes {
+  background: var(--solimoes);
+  color: var(--negro);
+  padding: 4px 24px 24px;
+}
+
+.temperatura {
+  font-size: clamp(6rem, 28vw, 10rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.condicao {
+  display: flex;
+  align-items: center;
   gap: 8px;
+  font-size: 1.25rem;
+}
+
+.sensacao {
+  font-size: 4rem;
+  font-stretch: 62%;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.margem {
+  display: block;
+  fill: var(--solimoes);
+}
+
+.deitada {
+  width: 100%;
+  height: 40px;
+  margin-bottom: -1px;
+}
+
+.em-pe {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .encontro {
+    flex-direction: row;
+  }
+
+  .negro {
+    flex: 1;
+    padding: 32px;
+  }
+
+  .solimoes {
+    width: 220px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .deitada {
+    display: none;
+  }
+
+  .em-pe {
+    display: block;
+    width: 56px;
+    margin-right: -1px;
+    align-self: stretch;
+  }
+}
+
+.detalhes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.detalhes dd {
+  font-size: 1.5rem;
+  font-weight: 600;
 }
 
 .dias {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
 
 .dias li {
   display: grid;
-  grid-template-columns: 2fr 1fr 2fr 1.5fr;
-  padding: 8px 0;
-  border-bottom: 1px solid #8884;
+  grid-template-columns: 4.5rem 24px 3rem 2rem 1fr 2rem;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--linha);
 }
 
-.dias li:last-child {
-  border-bottom: none;
+.chuva {
+  color: var(--chuva);
+  font-weight: 600;
+}
+
+.trilho {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--linha);
+}
+
+.trilho span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: var(--calor);
+}
+
+.recharts-cartesian-axis-tick-value {
+  fill: var(--suave);
+  font-size: 0.8rem;
 }
 
 .recharts-default-tooltip {
-  background: var(--cartao) !important;
+  background: var(--fundo) !important;
+  border-color: var(--linha) !important;
 }
