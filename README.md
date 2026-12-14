@@ -1,5 +1,7 @@
 # Clima em Manaus
 
+**Veja ao vivo:** https://zefirum.vercel.app/
+
 Painel com o clima de Manaus: condição atual, gráfico das próximas 24 horas e previsão de 7 dias. O topo representa o Encontro das Águas, com a temperatura no lado do Rio Negro e a sensação térmica no lado do Solimões.
 
 ![Tela do painel no modo escuro](print.jpg)
