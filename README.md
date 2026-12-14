@@ -1,16 +1,40 @@
-# React + Vite
+# Clima em Manaus
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Painel com o clima de Manaus: condição atual, gráfico das próximas 24 horas e previsão de 7 dias. O topo representa o Encontro das Águas, com a temperatura no lado do Rio Negro e a sensação térmica no lado do Solimões.
 
-Currently, two official plugins are available:
+![Tela do painel no modo escuro](print.jpg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades
 
-## React Compiler
+- Temperatura, sensação térmica, umidade, vento e chance de chuva
+- Gráfico de temperatura e chance de chuva nas próximas 24 horas
+- Máxima, mínima e chance de chuva dos próximos 7 dias
+- Telas de carregamento e de erro, com botão para tentar novamente
+- Layout responsivo, com modo claro e escuro conforme o sistema
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologias
 
-## Expanding the Oxlint configuration
+- [React](https://react.dev/) com [Vite](https://vite.dev/)
+- [Recharts](https://recharts.org/) para o gráfico
+- [Lucide](https://lucide.dev/) para os ícones
+- Fonte [Archivo](https://fontsource.org/fonts/archivo)
+- Dados da [Open-Meteo](https://open-meteo.com/), que não precisa de chave
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Como rodar
+
+É preciso ter o [Node.js](https://nodejs.org/) instalado (versão 22.12 ou mais nova).
+
+```bash
+npm install
+npm run dev
+```
+
+Depois, abra http://localhost:5173.
+
+## O que aprendi
+
+- Criar um projeto React com Vite e separar a tela em componentes
+- Buscar dados de uma API com `fetch`, deixando a chamada em um arquivo próprio
+- Usar `useState` e `useEffect` para controlar carregamento e erro
+- Transformar os dados da API para montar um gráfico
+- Fazer um layout responsivo e com modo escuro usando CSS
