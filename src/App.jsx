@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import ClimaAtual from './components/ClimaAtual'
+import Grafico24h from './components/Grafico24h'
 import { buscarClima } from './services/weather'
 
 function App() {
@@ -29,7 +30,12 @@ function App() {
         </div>
       )}
       {!erro && !clima && <p>Carregando...</p>}
-      {clima && <ClimaAtual atual={clima.current} />}
+      {clima && (
+        <>
+          <ClimaAtual atual={clima.current} />
+          <Grafico24h horas={clima.hourly} />
+        </>
+      )}
     </main>
   )
 }
