@@ -1,10 +1,20 @@
 :root {
   font-family: system-ui, sans-serif;
+  /* segue o tema do sistema; light-dark() escolhe a cor de cada modo */
   color-scheme: light dark;
+  --fundo: light-dark(#eef4fb, #0f172a);
+  --cartao: light-dark(#ffffff, #1e293b);
+  --texto: light-dark(#0f172a, #e2e8f0);
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
 }
 
 main {
@@ -13,14 +23,36 @@ main {
   padding: 24px 16px;
 }
 
+h1,
+h2 {
+  margin-top: 0;
+}
+
+section {
+  background: var(--cartao);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
 .temperatura {
   font-size: 4rem;
   margin: 0;
 }
 
+.detalhes {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+
 .dias {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 .dias li {
@@ -28,4 +60,12 @@ main {
   grid-template-columns: 2fr 1fr 2fr 1.5fr;
   padding: 8px 0;
   border-bottom: 1px solid #8884;
+}
+
+.dias li:last-child {
+  border-bottom: none;
+}
+
+.recharts-default-tooltip {
+  background: var(--cartao) !important;
 }

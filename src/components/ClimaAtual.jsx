@@ -10,7 +10,7 @@ function ClimaAtual({ atual }) {
         <span aria-hidden="true">{emoji}</span> {Math.round(atual.temperature_2m)}°C
       </p>
       <p>{texto}</p>
-      <ul>
+      <ul className="detalhes">
         <li>Sensação térmica: {Math.round(atual.apparent_temperature)}°C</li>
         <li>Umidade: {atual.relative_humidity_2m}%</li>
         <li>Vento: {Math.round(atual.wind_speed_10m)} km/h</li>
