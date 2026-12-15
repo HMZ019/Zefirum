@@ -2,9 +2,9 @@
 
 **Veja ao vivo:** https://zefirum.vercel.app/
 
-Painel com o clima de Manaus: condição atual, gráfico das próximas 24 horas e previsão de 7 dias. No topo, a cidade é desenhada e animada conforme o clima.
+Painel com o clima de Manaus: condição atual, próximas 24 horas, previsão de 7 dias, nível do Rio Negro e avisos de tempo severo. No topo, a cidade é desenhada e animada conforme o clima.
 
-![Tela do painel com a cena noturna de Manaus](print.jpg)
+![Tela do painel com avisos do INMET, a cena noturna de Manaus, os indicadores e as dicas do dia](print.jpg)
 
 ## Funcionalidades
 
@@ -26,7 +26,21 @@ Painel com o clima de Manaus: condição atual, gráfico das próximas 24 horas 
 - [Recharts](https://recharts.org/) para o gráfico
 - [Lucide](https://lucide.dev/) para os ícones
 - Fonte [Archivo](https://fontsource.org/fonts/archivo)
-- Dados da [Open-Meteo](https://open-meteo.com/), que não precisa de chave
+- CSS e SVG para o desenho animado da cidade
+- [Função da Vercel](https://vercel.com/docs/functions) para ler o nível do rio
+- Testes com o `node:test`, que já vem no Node.js
+
+## De onde vêm os dados
+
+Nenhuma fonte precisa de chave.
+
+| Dado | Fonte |
+| --- | --- |
+| Clima, previsão e qualidade do ar | [Open-Meteo](https://open-meteo.com/) |
+| Nível do Rio Negro | [Porto de Manaus](https://portodemanaus.com.br/nivel-do-rio-negro/) |
+| Avisos de tempo severo (Centro Amazonense) | [INMET](https://avisos.inmet.gov.br/) |
+
+O nível do rio e os avisos são lidos de páginas sem garantia de formato. Se uma delas mudar, o painel mostra "indisponível" nessa parte e o resto continua funcionando.
 
 ## Como rodar
 
@@ -47,3 +61,8 @@ Depois, abra http://localhost:5173.
 - Usar `useState` e `useEffect` para controlar carregamento e erro
 - Transformar os dados da API para montar um gráfico
 - Fazer um layout responsivo e com modo escuro usando CSS
+- Desenhar e animar uma cena em SVG que reage aos dados
+- Criar uma função na Vercel para ler um site que o navegador não consegue acessar (CORS)
+- Testar os cálculos e a leitura dos dados com testes automáticos
+- Tratar fuso horário: o INMET publica no horário de Brasília e o painel mostra o de Manaus
+- Tornar o site instalável como app
