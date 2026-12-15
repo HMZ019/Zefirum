@@ -46,7 +46,7 @@ function App() {
       {!erro && !clima && <p>Carregando...</p>}
       {clima && (
         <>
-          <ClimaAtual atual={clima.current} />
+          <ClimaAtual atual={clima.current} dias={clima.daily} ar={ar} />
           <Indicadores atual={clima.current} dias={clima.daily} ar={ar} />
           <Grafico24h horas={clima.hourly} />
           <Previsao7Dias dias={clima.daily} />

@@ -93,25 +93,6 @@ button {
   outline-offset: 2px;
 }
 
-.encontro {
-  display: flex;
-  flex-direction: column;
-  border-radius: 20px;
-  overflow: hidden;
-  background: var(--negro);
-  color: #f6ead8;
-}
-
-.negro {
-  padding: 24px 24px 8px;
-}
-
-.solimoes {
-  background: var(--solimoes);
-  color: var(--negro);
-  padding: 4px 24px 24px;
-}
-
 .temperatura {
   font-size: clamp(6rem, 28vw, 10rem);
   font-stretch: 125%;
@@ -126,60 +107,6 @@ button {
   gap: 8px;
   font-size: 1.25rem;
 }
-
-.sensacao {
-  font-size: 4rem;
-  font-stretch: 62%;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.margem {
-  display: block;
-  fill: var(--solimoes);
-}
-
-.deitada {
-  width: 100%;
-  height: 40px;
-  margin-bottom: -1px;
-}
-
-.em-pe {
-  display: none;
-}
-
-@media (min-width: 600px) {
-  .encontro {
-    flex-direction: row;
-  }
-
-  .negro {
-    flex: 1;
-    padding: 32px;
-  }
-
-  .solimoes {
-    width: 220px;
-    padding: 32px 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-  }
-
-  .deitada {
-    display: none;
-  }
-
-  .em-pe {
-    display: block;
-    width: 56px;
-    margin-right: -1px;
-    align-self: stretch;
-  }
-}
-
-
 
 .dias {
   list-style: none;

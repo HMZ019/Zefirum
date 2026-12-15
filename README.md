@@ -2,12 +2,13 @@
 
 **Veja ao vivo:** https://zefirum.vercel.app/
 
-Painel com o clima de Manaus: condição atual, gráfico das próximas 24 horas e previsão de 7 dias. O topo representa o Encontro das Águas, com a temperatura no lado do Rio Negro e a sensação térmica no lado do Solimões.
+Painel com o clima de Manaus: condição atual, gráfico das próximas 24 horas e previsão de 7 dias. No topo, a cidade é desenhada e animada conforme o clima.
 
-![Tela do painel no modo escuro](print.jpg)
+![Tela do painel com a cena noturna de Manaus](print.jpg)
 
 ## Funcionalidades
 
+- Desenho animado de Manaus (Teatro Amazonas, Ponte Rio Negro e o Encontro das Águas) que muda conforme a hora e o tempo
 - Temperatura, sensação térmica, umidade, vento e chance de chuva
 - Gráfico de temperatura e chance de chuva nas próximas 24 horas
 - Máxima, mínima e chance de chuva dos próximos 7 dias
@@ -30,6 +31,7 @@ Painel com o clima de Manaus: condição atual, gráfico das próximas 24 horas 
 ```bash
 npm install
 npm run dev
+npm test
 ```
 
 Depois, abra http://localhost:5173.
