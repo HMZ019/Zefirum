@@ -39,3 +39,39 @@ export function progressoDoDia(agora, nascer, por) {
   const parte = (new Date(agora) - inicio) / (new Date(por) - inicio)
   return Math.min(100, Math.max(0, parte * 100))
 }
+
+// Entre as próximas 12 horas, escolhe a mais agradável para sair (das 6h às 21h)
+export function melhorHora(horas) {
+  const opcoes = horas.time
+    .slice(0, 12)
+    .map((data, i) => ({
+      data,
+      chuva: horas.precipitation_probability[i],
+      sensacao: horas.apparent_temperature[i],
+      uv: horas.uv_index[i],
+    }))
+    .filter(({ data }) => {
+      const hora = Number(data.slice(11, 13))
+      return hora >= 6 && hora <= 21
+    })
+
+  // quanto menor a nota, melhor: chuva, sol forte e calor contam contra
+  const nota = ({ chuva, sensacao, uv }) => chuva + uv * 8 + Math.max(0, sensacao - 30) * 5
+
+  return opcoes.sort((a, b) => nota(a) - nota(b))[0] ?? null
+}
+
+// Média da máxima nos mesmos dias do ano (3 antes e 3 depois) em anos anteriores
+export function mediaDaSemana(datas, maximas, hoje) {
+  // usa um ano bissexto fixo para comparar só dia e mês
+  const noAno = (data) => Date.UTC(2000, data.slice(5, 7) - 1, data.slice(8, 10)) / 86400000
+  const alvo = noAno(hoje)
+
+  const vizinhas = maximas.filter((maxima, i) => {
+    const distancia = Math.abs(noAno(datas[i]) - alvo)
+    return maxima !== null && Math.min(distancia, 366 - distancia) <= 3
+  })
+
+  if (vizinhas.length === 0) return null
+  return vizinhas.reduce((soma, v) => soma + v, 0) / vizinhas.length
+}

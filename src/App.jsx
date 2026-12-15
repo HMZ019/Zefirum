@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react'
 import BotaoTema from './components/BotaoTema'
 import ClimaAtual from './components/ClimaAtual'
+import Dicas from './components/Dicas'
 import Grafico24h from './components/Grafico24h'
 import Indicadores from './components/Indicadores'
 import NivelDoRio from './components/NivelDoRio'
 import Previsao7Dias from './components/Previsao7Dias'
 import { buscarNivelDoRio } from './services/rio'
-import { buscarClima, buscarQualidadeDoAr } from './services/weather'
+import { buscarClima, buscarHistorico, buscarQualidadeDoAr } from './services/weather'
 
 function App() {
   const [clima, setClima] = useState(null)
   const [ar, setAr] = useState(null)
   const [rio, setRio] = useState(null)
   const [erroRio, setErroRio] = useState(false)
+  const [historico, setHistorico] = useState(null)
   const [erro, setErro] = useState(false)
   const [tentativa, setTentativa] = useState(0)
 
@@ -24,6 +26,9 @@ function App() {
     buscarQualidadeDoAr()
       .then((dados) => setAr(dados.current))
       .catch(() => setAr(null))
+    buscarHistorico()
+      .then((dados) => setHistorico(dados.daily))
+      .catch(() => setHistorico(null))
     buscarNivelDoRio()
       .then(setRio)
       .catch(() => setErroRio(true))
@@ -56,6 +61,12 @@ function App() {
         <>
           <ClimaAtual atual={clima.current} dias={clima.daily} ar={ar} nivel={rio?.cota} />
           <Indicadores atual={clima.current} dias={clima.daily} ar={ar} />
+          <Dicas
+            agora={clima.current.time}
+            horas={clima.hourly}
+            dias={clima.daily}
+            historico={historico}
+          />
           <Grafico24h horas={clima.hourly} />
           <Previsao7Dias dias={clima.daily} />
           <NivelDoRio rio={rio} erro={erroRio} />

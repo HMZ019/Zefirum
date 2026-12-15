@@ -286,3 +286,23 @@ header {
   line-height: 1;
   margin-bottom: 8px;
 }
+
+.dicas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  font-size: 1.15rem;
+}
+
+.dicas li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.dicas svg {
+  flex-shrink: 0;
+  color: var(--calor);
+}
