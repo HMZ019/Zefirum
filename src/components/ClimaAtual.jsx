@@ -7,7 +7,7 @@ import CenaCidade from './CenaCidade'
 // Só no `npm run dev`: ?cena=chuva&periodo=noite&fumaca=sim força um cenário
 const teste = new URLSearchParams(import.meta.env.DEV ? window.location.search : '')
 
-function ClimaAtual({ atual, dias, ar }) {
+function ClimaAtual({ atual, dias, ar, nivel }) {
   // começa parado se o sistema pede menos movimento; o botão permite mudar
   const [animar, setAnimar] = useState(
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -22,7 +22,7 @@ function ClimaAtual({ atual, dias, ar }) {
   return (
     <section aria-label="Clima agora">
       <div className="agora" data-periodo={periodo} data-ceu={ceu} data-fumaca={fumaca} data-animar={animar ? 'sim' : 'nao'}>
-        <CenaCidade />
+        <CenaCidade nivel={nivel} />
         <button type="button" className="botao-animar" onClick={() => setAnimar(!animar)}>
           {animar ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
           {animar ? 'Pausar' : 'Animar'}

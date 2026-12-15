@@ -14,6 +14,7 @@ Painel com o clima de Manaus: condição atual, gráfico das próximas 24 horas 
 - Máxima, mínima e chance de chuva dos próximos 7 dias
 - Telas de carregamento e de erro, com botão para tentar novamente
 - Índice UV, qualidade do ar, direção do vento e horários do sol
+- Nível do Rio Negro dos últimos 30 dias, lido do [Porto de Manaus](https://portodemanaus.com.br/nivel-do-rio-negro/) por uma função da Vercel
 - Layout responsivo, com botão de modo claro e escuro
 
 ## Tecnologias

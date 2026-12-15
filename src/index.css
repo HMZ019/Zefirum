@@ -274,3 +274,15 @@ header {
 .titulo-chuva {
   color: var(--chuva);
 }
+
+.painel-rio {
+  padding: 16px;
+}
+
+.cota {
+  font-size: 3rem;
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1;
+  margin-bottom: 8px;
+}

@@ -3,12 +3,16 @@ import BotaoTema from './components/BotaoTema'
 import ClimaAtual from './components/ClimaAtual'
 import Grafico24h from './components/Grafico24h'
 import Indicadores from './components/Indicadores'
+import NivelDoRio from './components/NivelDoRio'
 import Previsao7Dias from './components/Previsao7Dias'
+import { buscarNivelDoRio } from './services/rio'
 import { buscarClima, buscarQualidadeDoAr } from './services/weather'
 
 function App() {
   const [clima, setClima] = useState(null)
   const [ar, setAr] = useState(null)
+  const [rio, setRio] = useState(null)
+  const [erroRio, setErroRio] = useState(false)
   const [erro, setErro] = useState(false)
   const [tentativa, setTentativa] = useState(0)
 
@@ -20,10 +24,14 @@ function App() {
     buscarQualidadeDoAr()
       .then((dados) => setAr(dados.current))
       .catch(() => setAr(null))
+    buscarNivelDoRio()
+      .then(setRio)
+      .catch(() => setErroRio(true))
   }, [tentativa])
 
   function tentarNovamente() {
     setErro(false)
+    setErroRio(false)
     setTentativa(tentativa + 1)
   }
 
@@ -46,10 +54,11 @@ function App() {
       {!erro && !clima && <p>Carregando...</p>}
       {clima && (
         <>
-          <ClimaAtual atual={clima.current} dias={clima.daily} ar={ar} />
+          <ClimaAtual atual={clima.current} dias={clima.daily} ar={ar} nivel={rio?.cota} />
           <Indicadores atual={clima.current} dias={clima.daily} ar={ar} />
           <Grafico24h horas={clima.hourly} />
           <Previsao7Dias dias={clima.daily} />
+          <NivelDoRio rio={rio} erro={erroRio} />
         </>
       )}
 

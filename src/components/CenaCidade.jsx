@@ -73,7 +73,10 @@ function Ponte() {
   )
 }
 
-function CenaCidade() {
+function CenaCidade({ nivel }) {
+  // a água sobe no desenho conforme a cota: 13 m não sobe nada, 30 m sobe 12 unidades
+  const subida = nivel ? Math.min(12, Math.max(0, ((nivel - 13) / 17) * 12)) : 0
+
   return (
     <div className="cena" aria-hidden="true">
       <div className="estrelas" />
@@ -96,8 +99,9 @@ function CenaCidade() {
         />
 
         {/* Encontro das Águas: Rio Negro à esquerda, Solimões à direita */}
-        <rect className="rio-negro" x="0" y="172" width="800" height="38" />
-        <path className="rio-solimoes" d="M420 172 C 448 184, 396 194, 434 210 H 800 V 172 Z" />
+        <g transform={`translate(0 ${-subida})`}>
+        <rect className="rio-negro" x="0" y="172" width="800" height="52" />
+        <path className="rio-solimoes" d="M420 172 C 448 184, 396 194, 434 210 V 224 H 800 V 172 Z" />
         <g className="ondas">
           <path d="M-40 184 h 26 M 90 196 h 34 M 210 182 h 22 M 330 200 h 30 M 480 188 h 26 M 590 202 h 34 M 700 184 h 24" />
         </g>
@@ -110,6 +114,7 @@ function CenaCidade() {
             <rect key={x} className="janela" x={x} y="175" width="7" height="6" />
           ))}
           <rect x="4" y="190" width="68" height="2" fill="#2f5f9e" />
+        </g>
         </g>
       </svg>
 
