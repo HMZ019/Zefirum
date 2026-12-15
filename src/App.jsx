@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Alertas from './components/Alertas'
 import BotaoTema from './components/BotaoTema'
 import ClimaAtual from './components/ClimaAtual'
 import Dicas from './components/Dicas'
@@ -6,6 +7,7 @@ import Grafico24h from './components/Grafico24h'
 import Indicadores from './components/Indicadores'
 import NivelDoRio from './components/NivelDoRio'
 import Previsao7Dias from './components/Previsao7Dias'
+import { buscarAlertas } from './services/alertas'
 import { buscarNivelDoRio } from './services/rio'
 import { buscarClima, buscarHistorico, buscarQualidadeDoAr } from './services/weather'
 
@@ -15,6 +17,8 @@ function App() {
   const [rio, setRio] = useState(null)
   const [erroRio, setErroRio] = useState(false)
   const [historico, setHistorico] = useState(null)
+  const [alertas, setAlertas] = useState(null)
+  const [erroAlertas, setErroAlertas] = useState(false)
   const [erro, setErro] = useState(false)
   const [tentativa, setTentativa] = useState(0)
 
@@ -26,6 +30,9 @@ function App() {
     buscarQualidadeDoAr()
       .then((dados) => setAr(dados.current))
       .catch(() => setAr(null))
+    buscarAlertas()
+      .then(setAlertas)
+      .catch(() => setErroAlertas(true))
     buscarHistorico()
       .then((dados) => setHistorico(dados.daily))
       .catch(() => setHistorico(null))
@@ -37,6 +44,7 @@ function App() {
   function tentarNovamente() {
     setErro(false)
     setErroRio(false)
+    setErroAlertas(false)
     setTentativa(tentativa + 1)
   }
 
@@ -59,6 +67,7 @@ function App() {
       {!erro && !clima && <p>Carregando...</p>}
       {clima && (
         <>
+          <Alertas alertas={alertas} erro={erroAlertas} />
           <ClimaAtual atual={clima.current} dias={clima.daily} ar={ar} nivel={rio?.cota} />
           <Indicadores atual={clima.current} dias={clima.daily} ar={ar} />
           <Dicas
@@ -74,7 +83,7 @@ function App() {
       )}
 
       <footer>
-        Dados da <a href="https://open-meteo.com/">Open-Meteo</a>
+        Dados da <a href="https://open-meteo.com/">Open-Meteo</a>. Avisos do <a href="https://avisos.inmet.gov.br/">INMET</a>.
       </footer>
     </main>
   )
