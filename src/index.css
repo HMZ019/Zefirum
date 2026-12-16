@@ -361,5 +361,6 @@ header {
 }
 
 .sem-alerta {
+  margin-bottom: 16px;
   color: var(--suave);
 }

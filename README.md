@@ -4,7 +4,7 @@
 
 Painel com o clima de Manaus: condição atual, próximas 24 horas, previsão de 7 dias, nível do Rio Negro e avisos de tempo severo. No topo, a cidade é desenhada e animada conforme o clima.
 
-![Tela do painel com avisos do INMET, a cena noturna de Manaus, os indicadores e as dicas do dia](print.jpg)
+![Tela do painel com a cena de Manaus, os indicadores e as dicas do dia](print.jpg)
 
 ## Funcionalidades
 
