@@ -14,14 +14,14 @@ function Alertas({ alertas, erro }) {
   if (erro) return <p className="sem-alerta">Avisos do INMET indisponíveis agora.</p>
   if (!alertas) return null
   if (alertas.length === 0) {
-    return <p className="sem-alerta">Nenhum aviso do INMET para a região de Manaus.</p>
+    return <p className="sem-alerta">Nenhum aviso do INMET para Manaus.</p>
   }
 
   return (
     <section aria-label="Avisos do INMET">
       <ul className="alertas">
         {alertas.map((alerta) => (
-          <li key={`${alerta.link} ${alerta.evento}`} className={CLASSES[alerta.grau]}>
+          <li key={alerta.id} className={CLASSES[alerta.grau]}>
             <details>
               <summary>
                 <TriangleAlert aria-hidden="true" />
@@ -35,8 +35,8 @@ function Alertas({ alertas, erro }) {
               </summary>
               <p>{alerta.descricao}</p>
               <p>
-                Aviso do INMET para o Centro Amazonense, no horário de Manaus.{' '}
-                <a href={alerta.link}>Ver no mapa</a>
+                Aviso do INMET que inclui Manaus, no horário local.{' '}
+                <a href={`https://avisos.inmet.gov.br/${alerta.id}`}>Ver no mapa</a>
               </p>
             </details>
           </li>

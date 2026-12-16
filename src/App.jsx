@@ -41,6 +41,19 @@ function App() {
       .catch(() => setErroRio(true))
   }, [tentativa])
 
+  // o app instalado fica aberto por dias, então busca tudo de novo ao voltar para a tela
+  useEffect(() => {
+    const atualizar = () => {
+      if (document.visibilityState !== 'visible') return
+      setErro(false)
+      setErroRio(false)
+      setErroAlertas(false)
+      setTentativa((t) => t + 1)
+    }
+    document.addEventListener('visibilitychange', atualizar)
+    return () => document.removeEventListener('visibilitychange', atualizar)
+  }, [])
+
   function tentarNovamente() {
     setErro(false)
     setErroRio(false)

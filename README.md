@@ -38,7 +38,7 @@ Nenhuma fonte precisa de chave.
 | --- | --- |
 | Clima, previsão e qualidade do ar | [Open-Meteo](https://open-meteo.com/) |
 | Nível do Rio Negro | [Porto de Manaus](https://portodemanaus.com.br/nivel-do-rio-negro/) |
-| Avisos de tempo severo (Centro Amazonense) | [INMET](https://avisos.inmet.gov.br/) |
+| Avisos de tempo severo que incluem Manaus | [INMET](https://avisos.inmet.gov.br/) |
 
 O nível do rio e os avisos são lidos de páginas sem garantia de formato. Se uma delas mudar, o painel mostra "indisponível" nessa parte e o resto continua funcionando.
 
